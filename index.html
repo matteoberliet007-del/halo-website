@@ -3,91 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Halo — Widgets pour macOS</title>
-  <meta name="description" content="Halo ajoute des widgets élégants et ancrés directement sur le bureau de votre Mac.">
+  <meta name="description" content="Halo ajoute des widgets et une Dynamic Island à ton Mac.">
+  <title>Halo — Widgets et Dynamic Island pour Mac</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="hero">
-    <nav class="nav">
-      <div class="brand">HALO</div>
-      <a class="nav-link" href="#download">Télécharger</a>
+    <nav class="wrap nav" aria-label="Navigation principale">
+      <a class="brand" href="./">Halo</a>
+      <a href="#installation">Installation</a>
     </nav>
-
-    <div class="hero-inner">
-      <div class="eyebrow">Pour macOS</div>
-      <h1>Des widgets élégants,<br>directement sur votre bureau Mac.</h1>
-      <p class="lead">Halo apporte une expérience simple, propre et native pour garder vos widgets utiles toujours à portée de vue.</p>
-      <div class="actions" id="download">
-        <a class="primary" href="downloads/Halo-3.5-Mac.zip" download>Télécharger Halo pour Mac</a>
-        <span class="meta">Mac Apple Silicon · macOS 14 ou ultérieur · Gratuit</span>
-      </div>
-      <p class="availability">Version 3.5</p>
+    <div class="wrap introduction">
+      <h1>Ton bureau.<br><em>À ta façon.</em></h1>
+      <p>Des widgets sur ton bureau et une Dynamic Island pour tes fichiers, ta musique et ton agenda.</p>
+      <a class="download" href="downloads/Halo-3.6-Mac.zip" download>Télécharger Halo pour Mac</a>
+      <p class="compatibility">Version 3.6 · Mac Apple Silicon · macOS 14 ou ultérieur · Gratuit</p>
     </div>
   </header>
 
-  <main>
-    <section class="screens">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Aperçu</p>
-          <h2>Halo en images</h2>
-        </div>
-        <span class="note">Captures réelles à venir</span>
-      </div>
+  <main class="wrap">
+    <section class="previews" aria-label="Captures de Halo">
+      <figure class="preview">
+        <img src="assets/halo-bureau-3.6.png" width="1080" height="760" alt="Fenêtre Mon bureau de Halo, grille à droite et bouton rouge Mettre à jour à gauche">
+        <figcaption>
+          <h2>Mon bureau</h2>
+          <p>Organise tes widgets dans la grille. Le bouton rouge apparaît quand une mise à jour est disponible.</p>
+        </figcaption>
+      </figure>
 
-      <div class="shot-grid">
-        <article class="shot">
-          <div class="window-bar"><i></i><i></i><i></i><span>Widgets sur le bureau</span></div>
-          <div class="mock desktop">
-            <div class="widget weather"><small>Paris</small><strong>18°</strong><span>Ensoleillé</span></div>
-            <div class="widget calendar"><small>Aujourd'hui</small><strong>04</strong><span>Octobre</span></div>
-            <div class="widget focus"><small>Concentration</small><strong>45 min</strong><span>Session active</span></div>
-          </div>
-        </article>
-
-        <article class="shot">
-          <div class="window-bar"><i></i><i></i><i></i><span>Galerie de widgets</span></div>
-          <div class="mock gallery">
-            <div class="gallery-card">Météo</div>
-            <div class="gallery-card">Calendrier</div>
-            <div class="gallery-card">Horloge</div>
-            <div class="gallery-card">Focus</div>
-          </div>
-        </article>
-
-        <article class="shot">
-          <div class="window-bar"><i></i><i></i><i></i><span>Réglages Halo</span></div>
-          <div class="mock settings">
-            <div><span>Lancer au démarrage</span><b>Activé</b></div>
-            <div><span>Grille du bureau</span><b>Automatique</b></div>
-            <div><span>Apparence</span><b>Système</b></div>
-          </div>
-        </article>
-      </div>
+      <figure class="preview island">
+        <img src="assets/halo-island-3.6.png" width="760" height="185" alt="Dynamic Island épinglable, avec deux fichiers prêts à être envoyés via AirDrop" loading="lazy">
+        <figcaption>
+          <h2>Dynamic Island</h2>
+          <p>Passe la souris en haut de l’écran pour ouvrir l’île. Épingle-la ou dépose plusieurs fichiers pour les partager via AirDrop.</p>
+        </figcaption>
+      </figure>
     </section>
 
-    <section class="features">
-      <p class="eyebrow">Pourquoi Halo ?</p>
-      <h2>Simple par conception.</h2>
-      <div class="feature-grid">
-        <article><h3>Widgets ancrés</h3><p>Les widgets restent sur le bureau et ne flottent pas au-dessus de vos applications.</p></article>
-        <article><h3>Design macOS</h3><p>Une interface discrète et moderne pensée pour s'intégrer naturellement à votre Mac.</p></article>
-        <article><h3>Installation simple</h3><p>Téléchargez Halo, décompressez l'archive, puis ouvrez l'application.</p></article>
-      </div>
-    </section>
-
-    <section class="install">
-      <p class="eyebrow">Installation</p>
-      <h2>Prêt en quelques secondes.</h2>
-      <div class="steps">
-        <div><span>1</span><h3>Téléchargez</h3><p>Récupérez Halo pour Mac.</p></div>
-        <div><span>2</span><h3>Décompressez</h3><p>Ouvrez l'archive téléchargée.</p></div>
-        <div><span>3</span><h3>Lancez Halo</h3><p>Glissez Halo.app dans Applications, puis ouvrez Halo.</p></div>
-      </div>
+    <section class="install" id="installation">
+      <h2>Installer Halo</h2>
+      <ol>
+        <li>Télécharge et ouvre l’archive.</li>
+        <li>Glisse <strong>Halo.app</strong> dans <strong>Applications</strong>.</li>
+        <li>Ouvre Halo et ajoute tes widgets depuis <strong>Galerie</strong>.</li>
+      </ol>
+      <p>Halo est déjà installé ? Ouvre <strong>Apparence → Rechercher une mise à jour</strong> ou clique sur le bouton rouge lorsqu’il apparaît.</p>
     </section>
   </main>
-
-  <footer>Halo • pour macOS</footer>
+  <footer class="wrap">Halo pour macOS</footer>
 </body>
 </html>

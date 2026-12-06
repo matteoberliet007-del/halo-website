@@ -5,16 +5,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>Halo</title>
         <link>https://matteoberliet007-del.github.io/halo-website/</link>
         <item>
-            <title>Halo 3.5</title>
-            <description>Le cadre des widgets occupe toute la largeur de Mon bureau.</description>
-            <pubDate>Sat, 05 Dec 2026 16:27:42 +0100</pubDate>
-            <sparkle:version>8</sparkle:version>
-            <sparkle:shortVersionString>3.5</sparkle:shortVersionString>
+            <title>Halo 3.6</title>
+            <description>Dynamic Island redessinée, ouverture au passage, épinglage et AirDrop groupé. Grille étendue à droite et bouton rouge pour les prochaines mises à jour.</description>
+            <pubDate>Sun, 06 Dec 2026 13:09:28 +0100</pubDate>
+            <sparkle:version>9</sparkle:version>
+            <sparkle:shortVersionString>3.6</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://raw.githubusercontent.com/matteoberliet007-del/halo-website/main/downloads/Halo-3.5-Mac.zip" sparkle:edSignature="bfO1EAbKZkyL33TncCoXeW/s4HvTtUhCXfHMYskWf8Y6TUNIaL0OJ7APXvLTkmCuhpVhTShG85ROsbdb1I34CQ==" length="2637927" type="application/octet-stream"></enclosure>
+            <enclosure url="https://raw.githubusercontent.com/matteoberliet007-del/halo-website/main/downloads/Halo-3.6-Mac.zip" sparkle:edSignature="bemfQClDDNoM7pjKPVmO7OwHcituuqTNqVhlhMjASPevzY5Vbr0SGThycQmE7HOCpBhYWGOJevRC4xQxL5uKBQ==" length="2678638" type="application/octet-stream"></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: U/2myxKlEvX3nJnC+qr0GLSpFQAj5FAt82ZsuBegW5jfaOJu+TLaiEERjXmg4nVO7p7i/+NMwnixYalFEDHbBg==
-length: 1247
+edSignature: kkOhZW9Fgd54z3C5QU9FlMpKqVVuv+Os2hN4LdL7pK99cmWvqA4f65rITOfiJ+BI+HKo4SxWrguRlkIy2M5EAg==
+length: 1345
 -->

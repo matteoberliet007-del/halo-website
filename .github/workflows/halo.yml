@@ -1,0 +1,110 @@
+name: Halo • Compiler et publier
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.halo/Halo/Info.plist']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: halo-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'matteoberliet007-del/halo-website' && github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: .halo
+      - name: Tester, compiler et contrôler Halo sur Apple Silicon
+        working-directory: .halo
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          xcodebuild -version
+          shasum -a 256 -c ci/vendor.sha256
+          ditto -x -k ci/Sparkle.zip Halo/Vendor
+          bash Halo/Tests/run-model-tests.sh
+          bash Halo/build.sh "$RUNNER_TEMP/package"
+          app="$RUNNER_TEMP/package/Halo.app"
+          codesign --verify --deep --strict "$app"
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          mkdir -p "$RUNNER_TEMP/archives"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$RUNNER_TEMP/archives/Halo-$version-Mac.zip"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: halo-mac
+          path: ${{ runner.temp }}/archives/*.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+
+  publish:
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: halo-mac
+          path: ${{ runner.temp }}/release/archives
+      - name: Vérifier les outils de signature
+        working-directory: .halo
+        run: |
+          set -euo pipefail
+          shasum -a 256 -c ci/vendor.sha256
+          ditto -x -k ci/Sparkle.zip "$RUNNER_TEMP/vendor"
+          cd "$RUNNER_TEMP/vendor"
+          echo "59e48e8432433cf4358519027e67e2c66a7348e0fe415f75f67b3b2372c13844  Sparkle/bin/generate_appcast" | shasum -a 256 -c -
+      - name: Signer le flux et l’archive
+        id: signing
+        env:
+          SPARKLE_KEY: ${{ secrets.HALO_SPARKLE_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$SPARKLE_KEY" ]]; then
+            echo "::warning::Compilation seule. Configure HALO_SPARKLE_KEY puis relance ce workflow."
+            echo 'Compilation réussie. Publication en attente de la clé Sparkle.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          printf '%s\n' "$SPARKLE_KEY" | env -u SPARKLE_KEY "$RUNNER_TEMP/vendor/Sparkle/bin/generate_appcast" --ed-key-file - \
+            --maximum-deltas 0 --maximum-versions 3 \
+            --download-url-prefix https://raw.githubusercontent.com/matteoberliet007-del/halo-website/main/downloads/ \
+            -o "$RUNNER_TEMP/release/appcast.xml" "$RUNNER_TEMP/release/archives"
+          echo "signed=yes" >> "$GITHUB_OUTPUT"
+      - name: Valider les deux signatures et préparer le site
+        if: steps.signing.outputs.signed == 'yes'
+        run: |
+          set -euo pipefail
+          python3 .halo/ci/release.py "$PWD" "$RUNNER_TEMP/release"
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' .halo/Halo/Info.plist)
+          git add -- "downloads/Halo-$version-Mac.zip" updates/appcast.xml index.html
+          git -c user.name='Halo Release' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publier Halo $version et son flux Sparkle signé"
+      - name: Mettre en ligne et vérifier la publication
+        if: steps.signing.outputs.signed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' .halo/Halo/Info.plist)
+          for path in "downloads/Halo-$version-Mac.zip" updates/appcast.xml index.html; do
+            expected=$(git hash-object "$path")
+            actual=$(gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=main" --jq .sha)
+            test "$expected" = "$actual"
+          done
+          echo "Halo $version publié et vérifié sur main." >> "$GITHUB_STEP_SUMMARY"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::Flux publié. Vérifier la reconstruction du site Pages."

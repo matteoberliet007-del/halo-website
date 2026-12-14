@@ -1,0 +1,5 @@
+Halo/Vendor/
+Halo/.build/
+outputs/
+__pycache__/
+.DS_Store

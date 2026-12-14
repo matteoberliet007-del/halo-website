@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleAllowMixedLocalizations</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>fr</string>
+	<key>CFBundleDisplayName</key>
+	<string>Halo</string>
+	<key>CFBundleExecutable</key>
+	<string>Halo</string>
+	<key>CFBundleIconFile</key>
+	<string>Halo</string>
+	<key>CFBundleIdentifier</key>
+	<string>fr.matteo.halo</string>
+	<key>CFBundleName</key>
+	<string>Halo</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>3.7.10</string>
+	<key>CFBundleVersion</key>
+	<string>17</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Halo contrôle ton lecteur musical et lit Notes ou ouvre un événement Calendrier lorsque tu le demandes.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Halo affiche tes prochains événements dans le widget Agenda, sans les modifier.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Créé pour Matteo · 2026</string>
+	<key>NSLocationUsageDescription</key>
+	<string>Halo utilise ta position pour obtenir la météo locale auprès d’Open-Meteo.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Halo utilise ta position pour obtenir la météo locale auprès d’Open-Meteo.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Halo affiche les photos de l’album que tu choisis dans le widget Souvenirs.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Halo affiche tes rappels et permet de les marquer comme terminés.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Halo affiche un aperçu en direct de la fenêtre que tu choisis. Aucune vidéo n’est enregistrée.</string>
+	<key>SUAllowsAutomaticUpdates</key>
+	<false/>
+	<key>SUAutomaticallyUpdate</key>
+	<false/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://raw.githubusercontent.com/matteoberliet007-del/halo-website/main/updates/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>TWUb1Hta736VYiJykZlzHbKsQfvUMq2cQ/OOtV26qX8=</string>
+	<key>SURequireSignedFeed</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>21600</integer>
+	<key>SUSendProfileInfo</key>
+	<false/>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+</dict>
+</plist>

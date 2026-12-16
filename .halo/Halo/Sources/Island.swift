@@ -155,7 +155,8 @@ final class IslandController: ObservableObject {
         AudioModel.shared.objectWillChange.receive(on: RunLoop.main).sink { [weak self] in self?.objectWillChange.send() }.store(in: &subscriptions)
         MusicHub.spotify.restoreConnection(); MusicHub.apple.restoreConnection()
         let panel = IslandPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        panel.backgroundColor = .clear; panel.isOpaque = false; panel.hasShadow = false
+        panel.backgroundColor = .clear; panel.isOpaque = false
+        panel.hasShadow = placement == .floating
         panel.isReleasedWhenClosed = false; panel.hidesOnDeactivate = false
         panel.level = NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 1); panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
         let hosting = NSHostingView(rootView: IslandView(model: self))
@@ -220,13 +221,17 @@ final class IslandController: ObservableObject {
     func openSettings() { store?.openAppearance?() }
     func setPlacement(_ newPlacement: IslandPlacement) {
         guard placement != newPlacement else { return }
+        panel?.hasShadow = newPlacement == .floating
         if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
             placement = newPlacement
             tick()
+            refreshFloatingShadow()
         } else {
-            withAnimation(.easeInOut(duration: motionDuration)) {
+            withAnimation(.easeInOut(duration: motionDuration), completionCriteria: .removed) {
                 placement = newPlacement
                 tick(animateFrame: true)
+            } completion: { [weak self] in
+                self?.refreshFloatingShadow()
             }
         }
         UserDefaults.standard.set(newPlacement.rawValue, forKey: "halo.island.placement")
@@ -343,11 +348,21 @@ final class IslandController: ObservableObject {
             if !presented { setPresented(true) }
         }
     }
+    // The borderless panel fits the glass exactly. Let AppKit draw outside it
+    // and refresh the cached silhouette once the rounded outline has settled.
+    private func refreshFloatingShadow() {
+        guard placement == .floating, presented, let panel, panel.isVisible else { return }
+        panel.invalidateShadow()
+    }
     private func setPresented(_ value: Bool) {
-        if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion { presented = value }
-        else {
-            withAnimation(.timingCurve(0.16, 0.85, 0.28, 1, duration: motionDuration)) {
+        if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+            presented = value
+            refreshFloatingShadow()
+        } else {
+            withAnimation(.timingCurve(0.16, 0.85, 0.28, 1, duration: motionDuration), completionCriteria: .removed) {
                 presented = value
+            } completion: { [weak self] in
+                self?.refreshFloatingShadow()
             }
         }
     }
@@ -442,6 +457,8 @@ enum IslandGlass {
     static let secondaryText = Color(white: 0.86)
     static let cardOpacity: Double = 0.73
     static let floatingBlur: Double = 0.82
+    static let floatingTintTop: Double = 0.56
+    static let floatingTintBottom: Double = 0.34
     static let dockedBlur: Double = 0.14
 }
 
@@ -570,9 +587,9 @@ struct IslandView: View {
             } else {
                 if model.placement == .floating {
                     IslandBackdrop(opacity: IslandGlass.floatingBlur)
-                    Color.black.opacity(0.025)
-                    LinearGradient(colors: [.white.opacity(0.06), .clear, .white.opacity(0.025)],
-                                   startPoint: .topLeading, endPoint: .bottomTrailing)
+                    LinearGradient(colors: [.black.opacity(IslandGlass.floatingTintTop),
+                                            .black.opacity(IslandGlass.floatingTintBottom)],
+                                   startPoint: .top, endPoint: .bottom)
                 } else {
                     // Match the dark menu bar at the top and reveal the background below.
                     IslandBackdrop(opacity: IslandGlass.dockedBlur)
@@ -592,6 +609,7 @@ struct IslandView: View {
                                                    .white.opacity(dropTargeted ? 0.76 : 0.24)],
                                            startPoint: .topLeading, endPoint: .bottomTrailing),
                            lineWidth: dropTargeted ? 2.2 : 1.4)
+                .opacity(model.placement == .floating && !dropTargeted ? 0 : 1)
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: dropTargeted)
         .allowsHitTesting(false)

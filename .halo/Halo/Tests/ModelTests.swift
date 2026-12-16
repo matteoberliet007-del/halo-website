@@ -123,6 +123,7 @@ struct ModelTests {
         check(floatingFolded.boundingRect.height < floatingOutline.boundingRect.height, "the floating outline also retracts")
         check(!outline.contains(CGPoint(x: 38, y: 138)) && outline.contains(CGPoint(x: bounds.midX, y: 138)), "the anchored outline rounds deeply at the bottom")
         check((0.80...0.95).contains(IslandGlass.floatingBlur), "floating glass suppresses sharp background text while remaining translucent")
+        check(IslandGlass.floatingTintBottom >= 0.30 && IslandGlass.floatingTintBottom < IslandGlass.floatingTintTop && IslandGlass.floatingTintTop < 0.70, "black tint remains translucent and shades the entire floating shell")
         check(IslandGlass.cardOpacity == 0.73 && IslandGlass.dockedBlur == 0.14, "floating glass preserves card and docked opacity")
         check(abs(outline.boundingRect.maxY - bounds.maxY) < 0.01, "anchored outline reaches the entire panel height")
         check(abs(floatingOutline.boundingRect.maxY - bounds.maxY) < 0.01, "floating outline reaches the entire panel height")

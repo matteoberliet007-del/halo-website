@@ -4,16 +4,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Halo</title>
         <item>
-            <title>3.7.13</title>
-            <pubDate>Wed, 16 Dec 2026 08:21:27 +0000</pubDate>
-            <sparkle:version>20</sparkle:version>
-            <sparkle:shortVersionString>3.7.13</sparkle:shortVersionString>
+            <title>3.7.14</title>
+            <pubDate>Wed, 16 Dec 2026 11:28:13 +0000</pubDate>
+            <sparkle:version>21</sparkle:version>
+            <sparkle:shortVersionString>3.7.14</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://raw.githubusercontent.com/matteoberliet007-del/halo-website/main/downloads/Halo-3.7.13-Mac.zip" length="2800123" type="application/octet-stream" sparkle:edSignature="k79drGj8ngWrgoc1YHCgA4FM1+zlWKJmF1iwqIkk2kkTvxDHj+ykONZPeRGoVib2q+7+wYX3O3Kg2xHtLShnCg=="></enclosure>
+            <enclosure url="https://raw.githubusercontent.com/matteoberliet007-del/halo-website/main/downloads/Halo-3.7.14-Mac.zip" length="2845556" type="application/octet-stream" sparkle:edSignature="IkSENs+2Pp1LaBJxQgb9wcfQzEj/7GqppLSyeXv0KSO6j87EJj5MGgjnRM2P9joa78hyRENQMEE1k9mXMzbYBw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: Ar7+Sbb8tecdClRZr7U0c2urnhkoavJ/oXD/Z/lOGnEAaiGxjVSGEmjX4mMpeV4Dn5yCxpnQnYAuUHjlAbGtCg==
+edSignature: 9sDf8CmJURXn64/Yp/EOFKFejyzox6Gfv37CjHpJpF4ZJzncfuS2/cur3FyVserJO9sChBi/nAfojiTQxOTYCw==
 length: 1141
 -->

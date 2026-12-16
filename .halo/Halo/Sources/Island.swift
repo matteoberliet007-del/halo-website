@@ -457,8 +457,10 @@ enum IslandGlass {
     static let secondaryText = Color(white: 0.86)
     static let cardOpacity: Double = 0.73
     static let floatingBlur: Double = 0.82
-    static let floatingTintTop: Double = 0.56
-    static let floatingTintBottom: Double = 0.34
+    static let floatingTintTop: Double = 0.94
+    static let floatingTintBottom: Double = 0.88
+    static let floatingRimWidth: CGFloat = 5
+    static let floatingRimLift: Double = 0.52
     static let dockedBlur: Double = 0.14
 }
 
@@ -580,16 +582,38 @@ struct IslandView: View {
         .preferredColorScheme(.dark)
     }
 
+    // Feather only the dark tint. The optical layer and all foreground
+    // controls stay outside this compositing group.
+    private var floatingTint: some View {
+        ZStack {
+            LinearGradient(colors: [.black.opacity(IslandGlass.floatingTintTop),
+                                    .black.opacity(IslandGlass.floatingTintBottom)],
+                           startPoint: .top, endPoint: .bottom)
+            outline.stroke(Color.black.opacity(IslandGlass.floatingRimLift),
+                           lineWidth: 2 * IslandGlass.floatingRimWidth)
+                .blur(radius: IslandGlass.floatingRimWidth / 2)
+                .blendMode(.destinationOut)
+        }
+        .compositingGroup()
+    }
+
+    @ViewBuilder private var floatingGlass: some View {
+        if #available(macOS 26.0, *) {
+            // Use one live material, following the same shape as the opening animation.
+            floatingTint.glassEffect(.regular, in: outline)
+        } else {
+            IslandBackdrop(opacity: IslandGlass.floatingBlur)
+            floatingTint
+        }
+    }
+
     private var glass: some View {
         ZStack {
             if reduceTransparency {
                 Color(white: 0.10)
             } else {
                 if model.placement == .floating {
-                    IslandBackdrop(opacity: IslandGlass.floatingBlur)
-                    LinearGradient(colors: [.black.opacity(IslandGlass.floatingTintTop),
-                                            .black.opacity(IslandGlass.floatingTintBottom)],
-                                   startPoint: .top, endPoint: .bottom)
+                    floatingGlass
                 } else {
                     // Match the dark menu bar at the top and reveal the background below.
                     IslandBackdrop(opacity: IslandGlass.dockedBlur)

@@ -437,11 +437,11 @@ struct IslandOutline: Shape {
     }
 }
 
-// Keep the shell nearly clear and give text an opaque, locally darkened surface.
+// Let the native material diffuse background text independently of card styling.
 enum IslandGlass {
     static let secondaryText = Color(white: 0.86)
     static let cardOpacity: Double = 0.73
-    static let floatingBlur: Double = 0.08
+    static let floatingBlur: Double = 0.82
     static let dockedBlur: Double = 0.14
 }
 

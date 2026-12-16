@@ -29,7 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         buildMenu()
         store = HaloStore()
         store.openManager = { [weak self] in self?.showManager() }
-        store.openAppearance = { [weak self] in self?.navigation.tab = .settings; self?.showManager() }
+        store.openAppearance = { [weak self] in self?.navigation.tab = .island; self?.showManager() }
         store.openConnections = { [weak self] in self?.navigation.tab = .connections; self?.showManager() }
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.button?.image = NSImage(systemSymbolName: "circle.hexagongrid", accessibilityDescription: "Halo")
@@ -50,9 +50,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func makeManager() -> NSWindow {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1160, height: 820), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
         window.title = "Halo"
-        window.minSize = NSSize(width: 1020, height: 740)
+        window.contentMinSize = NSSize(width: 930, height: 590)
         window.titlebarAppearsTransparent = true
-        window.backgroundColor = NSColor(calibratedRed: 0.075, green: 0.085, blue: 0.11, alpha: 1)
+        window.backgroundColor = NSColor(calibratedRed: 0.085, green: 0.086, blue: 0.105, alpha: 1)
         window.isReleasedWhenClosed = false
         window.isRestorable = false
         window.delegate = self

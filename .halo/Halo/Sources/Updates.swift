@@ -70,44 +70,62 @@ final class UpdatesModel: NSObject, ObservableObject, SPUUpdaterDelegate, SPUSta
 }
 
 struct SidebarUpdateButton: View {
-    @ObservedObject var model = UpdatesModel.shared
+    @ObservedObject private var model = UpdatesModel.shared
+    @ViewState private var showOptions = false
+
+    private var available: Bool { model.availableVersion != nil }
 
     var body: some View {
-        if let version = model.availableVersion {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 4) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Mises à jour").font(.system(size: 13, weight: .semibold))
+                    Text("Halo \(UpdatesModel.version)").font(.system(size: 11)).foregroundStyle(.secondary)
+                }
+                Spacer()
+                IconButton(icon: "ellipsis.circle", label: "Options des mises à jour") { showOptions.toggle() }
+                    .foregroundStyle(.secondary)
+                    .popover(isPresented: $showOptions, arrowEdge: .trailing) {
+                        UpdatesSettingsView().padding(20).frame(width: 350).preferredColorScheme(.dark)
+                    }
+            }
             Button(action: model.check) {
-                Label("Mettre à jour", systemImage: "arrow.down.circle.fill")
+                Label(available ? "Mettre à jour" : "Vérifier maintenant",
+                      systemImage: available ? "arrow.down.circle.fill" : "arrow.triangle.2.circlepath")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 9)
-                    .background(Color(red: 0.69, green: 0.14, blue: 0.19), in: RoundedRectangle(cornerRadius: 10))
+                    .frame(maxWidth: .infinity, minHeight: 34)
+                    .background(available ? Color(red: 0.76, green: 0.13, blue: 0.19) : Color.white.opacity(0.10),
+                                in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .disabled(!model.canCheck)
-            .help("Halo \(version) est disponible")
-            .accessibilityHint("Propose d’installer Halo \(version) et de relancer l’application")
-            .padding(.top, 12)
+            .help(model.availableVersion.map { "Installer Halo \($0)" } ?? "Rechercher une mise à jour")
+            if let version = model.availableVersion {
+                Text("Version \(version) disponible").font(.caption).foregroundStyle(.secondary)
+            }
         }
+        .padding(.horizontal, 6)
     }
 }
 
 struct UpdatesSettingsView: View {
-    @ObservedObject var model = UpdatesModel.shared
+    @ObservedObject private var model = UpdatesModel.shared
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                VStack(alignment: .leading, spacing: 5) {
-                    Text("Halo \(UpdatesModel.version)").font(.headline)
-                    Text(model.status).font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer()
-                Button(model.availableVersion == nil ? "Rechercher une mise à jour" : "Mettre à jour") { model.check() }
-                    .buttonStyle(.borderedProminent).disabled(!model.canCheck)
+            Text("Halo \(UpdatesModel.version)").font(.headline)
+            Text(model.status).font(.callout).fixedSize(horizontal: false, vertical: true)
+            if let date = model.lastCheck {
+                Text("Dernière vérification le \(date.formatted(date: .abbreviated, time: .shortened))")
+                    .font(.caption).foregroundStyle(.secondary)
             }
-            Toggle("Rechercher automatiquement les mises à jour", isOn: Binding(get: { model.automaticChecks }, set: { model.setAutomaticChecks($0) })).toggleStyle(.switch)
-            Text("Lorsqu’une version est disponible, Halo propose de la télécharger et de redémarrer. L’installation se fait avec ton accord ; tes widgets et réglages sont conservés.").font(.system(size: 11)).foregroundStyle(.secondary)
-            if let date = model.lastCheck { Text("Dernière vérification : \(date.formatted(date: .abbreviated, time: .shortened))").font(.caption2).foregroundStyle(.secondary) }
+            Divider()
+            Toggle("Vérifications automatiques", isOn: Binding(
+                get: { model.automaticChecks }, set: { model.setAutomaticChecks($0) }
+            )).toggleStyle(.switch)
+            Text("Halo te demande ton accord avant d’installer une nouvelle version.")
+                .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
     }
 }

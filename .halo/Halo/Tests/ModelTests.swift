@@ -11,6 +11,15 @@ struct ModelTests {
     }
 
     static func main() throws {
+        let navigation = ManagerNavigation()
+        check(navigation.tab == .desktop, "manager opens on the desktop")
+        check(ManagerTab.allCases.contains(.island), "island preferences have a direct destination")
+        check(GallerySearch.results(for: "  ") == WidgetKind.allCases, "empty query keeps the entire gallery")
+        check(GallerySearch.results(for: "  METEO ") == [.weather], "search ignores case, accents and surrounding spaces")
+        check(GallerySearch.results(for: "Spotify") == [.music], "music service aliases find the music widget")
+        check(GallerySearch.results(for: "photos") == [.photos], "photos are discoverable by app name")
+        check(GallerySearch.results(for: "not-a-widget").isEmpty, "no bogus result for unmatched searches")
+
         let openEvent = NSAppleEventDescriptor(
             eventClass: AEEventClass(kCoreEventClass), eventID: AEEventID(kAEOpenApplication),
             targetDescriptor: nil, returnID: AEReturnID(kAutoGenerateReturnID),
